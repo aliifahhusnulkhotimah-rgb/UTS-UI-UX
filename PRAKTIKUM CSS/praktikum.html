@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Periksa Kesehatan Gigi</title>
+    <link rel="stylesheet" href="praktikum.CSS">
+</head>
+<body>
+    <div class="container">
+        <h1>Booking Periksa Kesehatan Gigi</h1>
+        
+        <form id="bookingForm">
+            <div class="form-group">
+                <label for="namaPasien">Nama Pasien</label>
+                <input type="text" id="namaPasien" name="namaPasien" required>
+            </div>
+
+            <div class="form-group">
+                <label for="dokter">Pilih Dokter</label>
+                <select id="dokter" name="dokter" required>
+                    <option value="">Drg. Amelia</option>
+                    <option value="drg-budi">Drg. Budi</option>
+                    <option value="drg-citra">Drg. Citra</option>
+                    <option value="drg-dimas">Drg. Dimas</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="layanan">Pilih Layanan</label>
+                <select id="layanan" name="layanan" required>
+                    <option value="">Perawatan Gigi Anak</option>
+                    <option value="scaling">Scaling & Pembersihan</option>
+                    <option value="tambal">Tambal Gigi</option>
+                    <option value="cabut">Cabut Gigi</option>
+                    <option value="behel">Pemasangan Behel</option>
+                    <option value="pemutihan">Pemutihan Gigi</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="keluhan">Keluhan :</label>
+                <textarea id="keluhan" name="keluhan" rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Pembayaran</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="cash" name="pembayaran" value="cash">
+                        <label for="cash">Cash</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="transfer" name="pembayaran" value="transfer">
+                        <label for="transfer">Transfer</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="ewallet" name="pembayaran" value="ewallet">
+                        <label for="ewallet">eWallet</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="tanggal">Tanggal Periksa</label>
+                <input type="date" id="tanggal" name="tanggal" required>
+            </div>
+
+            <div class="form-group">
+                <label for="umur">Umur</label>
+                <input type="number" id="umur" name="umur" min="1" max="150">
+            </div>
+
+            <div class="form-group">
+                <label for="telpon">Telpon/HP</label>
+                <input type="tel" id="telpon" name="telpon" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label></label>
+                <div class="button-group">
+                    <button type="submit">Submit</button>
+                    <button type="reset">Reset</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Mengambil semua data form
+            const formData = new FormData(this);
+            const data = {};
+            
+            // Mengambil metode pembayaran yang dipilih
+            const pembayaran = [];
+            document.querySelectorAll('input[name="pembayaran"]:checked').forEach(cb => {
+                pembayaran.push(cb.value);
+            });
+            
+            formData.forEach((value, key) => {
+                if (key !== 'pembayaran') {
+                    data[key] = value;
+                }
+            });
+            data.pembayaran = pembayaran;
+            
+            console.log('Data Booking:', data);
+            alert('Booking berhasil disimpan! Data telah ditampilkan di console.');
+        });
+
+        // Membatasi hanya satu checkbox pembayaran yang bisa dipilih
+        const checkboxes = document.querySelectorAll('input[name="pembayaran"]');
+        checkboxes.forEach(cb => {
+            cb.addEventListener('change', function() {
+                if (this.checked) {
+                    checkboxes.forEach(other => {
+                        if (other !== this) other.checked = false;
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
